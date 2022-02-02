@@ -31,25 +31,34 @@ You can look up how they differ in their performance in our analysis by checking
 
 ## Step 3:
 
-* **Train** the model:
-Run `allennlp train [params] -s [serialization dir]` to train a model, where
+**Train** the model:
+* Run `allennlp train [params] -s [serialization dir]` to train a model, where
+
 `[params]` is the path to the .json config file.
+
 `[serialization dir]` is the directory to save trained model, logs and other results.
 
 ## Step 4:
 
-* **Evaluate** the model:
-Run `allennlp evaluate [archive file] [input file] --output-file [output file]` to evaluate the model on some evaluation data, where
+**Evaluate** the model:
+* Run `allennlp evaluate [archive file] [input file] --output-file [output file]` to evaluate the model on some evaluation data, where
+
 `[archive file]` is the path to an archived trained model.
+
 `[input file]` is the path to the file containing the evaluation data.
+
 `[output file]` is an optional path to save the metrics as JSON; if not provided, the output will be displayed on the console.
 
 ## Step 5:
 
-* **Use the model to make preditions**:
-Run `allennlp predict [archive file] [input file] --use-dataset-reader --output-file [output file]` to parse a file with a pretrained model, where
+**Use the model to make preditions**:
+* Run `allennlp predict [archive file] [input file] --use-dataset-reader --output-file [output file]` to parse a file with a pretrained model, where
+
 `[archive file]` i is the path to an archived trained model.
+
 `[input file]` is the path to the file you want to parse; this file should be in the same format as the training data, i.e. CoNLL-2003
+
 `use-dataset-reader` tells the parser to use the same dataset reader as it used during training.
+
 `[output file]` is an optional path to save parsing results as JSON; if not provided, the output will be displayed on the console.
 
