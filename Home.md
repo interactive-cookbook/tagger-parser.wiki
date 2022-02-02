@@ -1,5 +1,6 @@
 ## Welcome to the tagger-parser wiki!
 
-Here you can find the information you need to run the models on our recipes data.
+Here you can find information about how to navigate our tagger-parser repository and reproduce our analysis.
+The first section of this Wiki is dedicated to our tagger models, the second page to our parser model.
 
 
