@@ -36,7 +36,7 @@ Run `allennlp train [params] -s [serialization dir]` to train a model, where
 - `[params]` is the path to the .json config file.
 - `[serialization dir]` is the directory to save trained model, logs and other results.
 
-## Step4:
+## Step 4:
 
 * **Evaluate** the model:
 Run `allennlp evaluate [archive file] [input file] --output-file [output file]` to evaluate the model on some evaluation data, where
