@@ -25,18 +25,18 @@ You can look up how they differ in their performance in our analysis by checking
 
 * **Adjust parameters** including file paths in the respective `.json` config files, as needed. By default, the paths point to datasets in [`data`](data). See respective README files there for details about the datasets. 
 
-##Step 2:
+## Step 2:
 
 * **Preprocess** the input data. The tagger models expect data to be in [CoNLL-2003](https://www.clips.uantwerpen.be/conll2003/ner/) format with the relevant columns being the first (TEXT) and the fourth (LABEL).  
 
-##Step 3:
+## Step 3:
 
 * **Train** the model:
 Run `allennlp train [params] -s [serialization dir]` to train a model, where
 - `[params]` is the path to the .json config file.
 - `[serialization dir]` is the directory to save trained model, logs and other results.
 
-##Step4:
+## Step4:
 
 * **Evaluate** the model:
 Run `allennlp evaluate [archive file] [input file] --output-file [output file]` to evaluate the model on some evaluation data, where
