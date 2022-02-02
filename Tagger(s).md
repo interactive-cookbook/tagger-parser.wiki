@@ -1,11 +1,30 @@
 
-In our analysis, we test different tagger's configurations:
+In our analysis, we test different [tagger's configurations](https://github.com/interactive-cookbook/tagger-parser/tree/main/tagger):
 
 1. `tagger/tagger_with_bert_config.json` - BiLSTM-CRF tagger using BERT embeddings
 2. `tagger/tagger_with_english_elmo_config.json` - [BiLSTM-CRF tagger using English ELMo embeddings
 3. `tagger/tagger_with_german_elmo_config.json` - BiLSTM-CRF tagger using German ELMo embeddings
 4. 
 
+For the **ELMo** taggers, we use the following ELMo parameters (i.e. options and weights):
+- English: [weights and options](https://allennlp.s3.amazonaws.com/models/ner-model-2018.12.18.tar.gz) (use the weights and options files under `fta/` after unzipping)
+- German: [weights](https://github.com/t-systems-on-site-services-gmbh/german-elmo-model/releases/download/files_1/weights.hdf5) and [options](https://github.com/t-systems-on-site-services-gmbh/german-elmo-model/releases/download/files_1/options.json)
+
+
 You can look up how they differ in their performance in our analysis by checking out the corresponding accuracy rates reported in the *Performance* section of the [README](https://github.com/interactive-cookbook/tagger-parser/blob/main/README.md) file.
 
- 
+
+
+====================================================================================================================
+
+
+### How to run the taggers:
+
+## Step 1:
+
+* **Adjust parameters** including file paths in the respective `.json` config files, as needed. By default, the paths point to datasets in [`data`](data). See respective README files there for details about the datasets. 
+
+* **Preprocess** the input data. The tagger models expect data to be in [CoNLL-2003](https://www.clips.uantwerpen.be/conll2003/ner/) format with the relevant columns being the first (TEXT) and the fourth (LABEL).  
+
+
+
