@@ -22,12 +22,12 @@ Detailed information can be found [here](https://github.com/interactive-cookbook
   **# recipes** | 240 | 30 | 30
 
 
- *English corpus*
+ **English corpus**
 
 The recipes of the English corpus that are used to train our models come from the original Yamakata et al.'s (2020) corpus that can be found at [flowgraph](https://sites.google.com/view/yy-lab/resource/english-recipe-flowgraph) and [NER](https://sites.google.com/view/yy-lab/resource/english-recipe-ner).
 
 
- *German corpus*
+ **German corpus**
 
 The German corpus was self compiled and was annotated following [this](https://github.com/TheresaSchmidt/Recipe-Parser/blob/master/Bachelors_Thesis_Schmidt_Theresa.pdf) schema.
 
