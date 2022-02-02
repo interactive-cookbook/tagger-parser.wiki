@@ -5,13 +5,14 @@ The tagger-parser repo presents two folders dedicated to the data implied in our
 1. The [Data](https://github.com/interactive-cookbook/tagger-parser/tree/main/data) folder contains our recipes corpus in [English](https://github.com/interactive-cookbook/tagger-parser/tree/main/data/English) and [German](https://github.com/interactive-cookbook/tagger-parser/tree/main/data/German).
 Detailed information can be found [here](https://github.com/interactive-cookbook/tagger-parser/blob/main/data/English/README.md) for the English and [here](https://github.com/interactive-cookbook/tagger-parser/blob/main/data/German/README.md) for the German corpus.
 
-  Furthermore, data is prepared differently according to the model it is fed to:
+
+  Independently of the language, data is always prepared differently according to the model it is fed to:
 
   * Data is in [CoNLL-2003](https://www.clips.uantwerpen.be/conll2003/ner/) format for the tagger ([English](https://github.com/interactive-cookbook/tagger-parser/tree/main/data/English/Tagger), [German](https://github.com/interactive-cookbook/tagger-parser/tree/main/data/German/Tagger))
   * Data is in [CoNLL-U](https://universaldependencies.org/format.html) format for the parser ([English](https://github.com/interactive-cookbook/tagger-parser/tree/main/data/English/Parser), [German](https://github.com/interactive-cookbook/tagger-parser/tree/main/data/German/Parser))
 
    
-  Data is **split** into train, development and test set with proportions 80:10:10.
+  Furthermore, data is always **split** into train, development and test set with proportions 80:10:10.
 
   | | Train | Development | Test
   :--- | :---: | :---: | :---:
