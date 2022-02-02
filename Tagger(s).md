@@ -4,7 +4,7 @@ In our analysis, we test different [tagger's configurations](https://github.com/
 1. `tagger/tagger_with_bert_config.json` - BiLSTM-CRF tagger using BERT embeddings
 2. `tagger/tagger_with_english_elmo_config.json` - [BiLSTM-CRF tagger using English ELMo embeddings
 3. `tagger/tagger_with_german_elmo_config.json` - BiLSTM-CRF tagger using German ELMo embeddings
-4. 
+4. *New tagger*
 
 
 For the **ELMo** taggers, we use the following ELMo parameters (i.e. options and weights):
@@ -13,7 +13,7 @@ For the **ELMo** taggers, we use the following ELMo parameters (i.e. options and
 
 
 
-You can look up how they differ in their performance in our analysis by checking out the corresponding accuracy rates reported in the *Performance* section of the [README](https://github.com/interactive-cookbook/tagger-parser/blob/main/README.md) file.
+You can look up how they differ in their performance in our analysis by checking out the corresponding accuracy rates reported in the **Performance** section of the [README](https://github.com/interactive-cookbook/tagger-parser/blob/main/README.md) file.
 
 
 
@@ -43,4 +43,13 @@ Run `allennlp evaluate [archive file] [input file] --output-file [output file]` 
 - `[archive file]` is the path to an archived trained model.
 - `[input file]` is the path to the file containing the evaluation data.
 - `[output file]` is an optional path to save the metrics as JSON; if not provided, the output will be displayed on the console.
+
+## Step 5:
+
+* **Use the model to make preditions**:
+Run `allennlp predict [archive file] [input file] --use-dataset-reader --output-file [output file]` to parse a file with a pretrained model, where
+- `[archive file]` i is the path to an archived trained model.
+- `[input file]` is the path to the file you want to parse; this file should be in the same format as the training data, i.e. CoNLL-2003
+- `use-dataset-reader` tells the parser to use the same dataset reader as it used during training.
+- `[output file]` is an optional path to save parsing results as JSON; if not provided, the output will be displayed on the console.
 
