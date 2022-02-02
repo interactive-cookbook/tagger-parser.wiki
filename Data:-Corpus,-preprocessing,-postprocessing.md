@@ -22,15 +22,19 @@ Detailed information can be found [here](https://github.com/interactive-cookbook
   **# recipes** | 240 | 30 | 30
 
 
- # English corpus
+ *English corpus*
 
 The recipes of the English corpus that are used to train our models come from the original Yamakata et al.'s (2020) corpus that can be found at [flowgraph](https://sites.google.com/view/yy-lab/resource/english-recipe-flowgraph) and [NER](https://sites.google.com/view/yy-lab/resource/english-recipe-ner).
 
 
- # German corpus
+ *German corpus*
 
 The German corpus was self compiled and was annotated following [this](https://github.com/TheresaSchmidt/Recipe-Parser/blob/master/Bachelors_Thesis_Schmidt_Theresa.pdf) schema.
 
 
+## Preprocessing & postprocessing
 
+2. The [data-conversions](https://github.com/interactive-cookbook/tagger-parser/tree/main/data-conversions) folder contains  files used in order to convert the format of input/output data of our models.
+
+[Here](https://github.com/interactive-cookbook/tagger-parser/blob/main/data-conversions/README.md) you can find all the information about these scripts.
 
