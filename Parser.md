@@ -18,7 +18,7 @@ You can look up how the parser performs in our analysis by checking out the corr
 
 ## Step 2:
 
-* **Preprocess** the input data. The tagger models expect data to be in [CoNLL-U](https://universaldependencies.org/format.html) format with the relevant columns being the second (FORM), the  fifth (LABEL), the seventh (HEAD) and the eighth (DEPREL).  
+* **Preprocess** the input data. The parser expects data to be in [CoNLL-U](https://universaldependencies.org/format.html) format with the relevant columns being the second (FORM), the  fifth (LABEL), the seventh (HEAD) and the eighth (DEPREL).  
 
 ## Step 3:
 
