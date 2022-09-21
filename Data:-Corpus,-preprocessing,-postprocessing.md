@@ -1,7 +1,7 @@
 The tagger-parser repo presents two folders dedicated to the data implied in our analysis:
 
 1. [data](https://github.com/interactive-cookbook/tagger-parser/tree/main/data)
-2. [data-conversions](https://github.com/interactive-cookbook/tagger-parser/tree/main/data-conversions)
+2. [data-scripts](https://github.com/interactive-cookbook/tagger-parser/tree/main/data-scripts)
 
 ## Our corpus
 
