@@ -23,6 +23,8 @@ Plan:
 
 
 ```mermaid
+%%{init: { 'securityLevel':'loose', 'startOnLoad': 'true' } }%%
+
 graph TD;
     corpus[L'20 corpus] -- input --> tp[Tagger & Parser];
     tp -- input --> alignment[Alignment Model];
@@ -44,11 +46,24 @@ Source: download corpus as per these[] instructions; data is located at ```multi
 Example file: [] --->
 
 <details>
-<summary><h2>
-Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
+<summary><h2>Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
+</h2></summary>  
+
 Repository: processing_microsoft_corpus <!--[]-->
-</h2>
-</summary>
+
+<!---
+```mermaid
+%%{init: { 'securityLevel':'loose', 'startOnLoad': 'true' } }%%
+
+graph TD;
+    A[''] -- 'common_crawl_text_recipes.json' -- process['process_raw_json_corpus.py'];
+    B[''] -- 'recipe_pairwise_alignment' -- original['original_recipe_groupings.py'];
+    original -- 'original_groupings_of_recipes.json' -- process;
+    process -- dir structure with raw data -- j2t['recipe_json2tagger.py'];
+    C[''] -- 'ara2urls_mappings.json' -- j2t;
+    j2t -- tagger input files -- tagger[''];
+```
+--->
 
 ### Input / Basis
 #### common_crawl_text_recipes.json 
@@ -104,7 +119,9 @@ Use 2.8 which is in the dev branch
 - 2.8)
 --->
 
-## Overview: Tagging & Parsing
+<details>
+<summary><h2>Overview: Tagging & Parsing
+</h2></summary>
 Repository: tagger-parser  
 
 For our paper, we used the AllenNLP 0.8 versions of the tagger and parser (main branch on GitHub); we are currently using the AllenNLP 2.8 versions (dev branch). For both, there are trained models ready to use on the Coli servers.
@@ -175,9 +192,12 @@ Run: ```python data-scripts/reduce_graph.py -m ['a' or 'fat'] -f parsed_recipe.c
 Creates CoNLL-U file with simplified graph at default output path `data/dishname/<recipe_name>.conllu`. All edge labels are 'edge'.
 #### Additional Scripts
 - `data-scripts/reduce_dir_to_action_graphs.py`: calls `data-scripts/reduce_graph.py` for all files in a directoy.
+</details>
 
+<details>
+<summary><h2>Overview: Alignment Predictions
+</h2></summary>  
 
-## Overview: Alignment Predictions
 Repository: alignment-models
 **! Under construction - no details for now, changes ahead !**
 
@@ -203,9 +223,12 @@ Activate or create conda environment (/proj/cookbook.shadow/conda/envs/alignment
 Run: something like ```python main.py Alignment-with-feature -k 1```
 #### Output
 Probably, one alignment file per dish called `predicted_alignments_<dishname>.tsv` with all the predicted alignments between recipe pairs of that dish. <!--[probably should go into the input dir structure as prediction.tsv?]-->  
+</details>
 
+<details>
+<summary><h2>Overview: Crowdsourcing Alignments with top k Predictions
+</h2></summary>  
 
-## Overview: Crowdsourcing Alignments with top k Predictions
 Repository: crowdsourcing  
 For each action in a source recipe, use alignment model to predict top k (we've been using k=7) possible aligned actions in a target recipe. Create lists to display in crowdsourcing where the workers can choose between these k options and "None".
 ### Input
@@ -216,7 +239,7 @@ For each action in a source recipe, use alignment model to predict top k (we've 
 ### Create Experiment
 
 ### Publish Experiment
-
+</details>
 
 <!--- ## Overview [Raw text recipes to tagger input]
 (not implemented yet)--->
