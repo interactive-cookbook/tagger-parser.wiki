@@ -1,7 +1,10 @@
 Here, I/we are collecting an _overview_ over the processing pipeline and data types across the whole cookbook project. This is just a sketch for now but I thought I'd upload it already so people could see what I was doing. I'll also add some examples and Wiki pages for the different types of recipe graphs (action graphs, etc.).
 
-<!--test [text](a "tooltip")  
+<!--
+test [text](a "tooltip")  
 test [text](## "tooltip")  
+tp[Tagger & <a href='' title='hover'>Parser</a>]  
+click corpus "#" "hover";  (hover doesn't hover here; no idea what it does)  
 -->
 
 <!---
@@ -40,8 +43,12 @@ pairs of recipes; each recipe has a list of raw text instruction sentences
 Source: download corpus as per these[] instructions; data is located at ```multimodal-aligned-recipe-corpus\recipe-pairwise-alignment```
 Example file: [] --->
 
-## Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
+<details>
+<summary><h2>
+Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
 Repository: processing_microsoft_corpus <!--[]-->
+</h2>
+</summary>
 
 ### Input / Basis
 #### common_crawl_text_recipes.json 
@@ -76,6 +83,7 @@ Run: ```python recipe_json2tagger_input.py --source raw-structured --target tagg
 Output: Creates directory `tagger-input` with one file for each recipe (no sub-directories!). Each file has one 'sentence' json object per line.  
 Example file: <!--[]-->  
 <!---[Do you save the ids2urls mapping anywhere if the --ara True option is not used?]--->
+</details>
 
 <!---
 ## Overview: Tagger & Parser - Setup and Training
