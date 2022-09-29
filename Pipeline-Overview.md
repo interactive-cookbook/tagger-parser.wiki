@@ -38,6 +38,7 @@ graph TD;
     style generation stroke-dasharray: 5 5;
 ```
 
+
 <!--- ## Overview [Recipes from Microsoft corpus (Lin'20) under the assumption that common_crawl_text_recipes.json is NOT publicly available]
 
 ###Input
@@ -51,19 +52,20 @@ Example file: [] --->
 
 Repository: processing_microsoft_corpus <!--[]-->
 
+
 <!---
 ```mermaid
-%%{init: { 'securityLevel':'loose', 'startOnLoad': 'true' } }%%
 
 graph TD;
-    A[''] -- 'common_crawl_text_recipes.json' -- process['process_raw_json_corpus.py'];
-    B[''] -- 'recipe_pairwise_alignment' -- original['original_recipe_groupings.py'];
+    A[ ] -- 'common_crawl_text_recipes.json' -- process['process_raw_json_corpus.py'];
+    B[ ] -- 'recipe_pairwise_alignment' -- original['original_recipe_groupings.py'];
     original -- 'original_groupings_of_recipes.json' -- process;
     process -- dir structure with raw data -- j2t['recipe_json2tagger.py'];
-    C[''] -- 'ara2urls_mappings.json' -- j2t;
-    j2t -- tagger input files -- tagger[''];
+    C[ ] -- 'ara2urls_mappings.json' -- j2t;
+    j2t -- tagger input files -- tagger[ ];
 ```
 --->
+
 
 ### Input / Basis
 #### common_crawl_text_recipes.json 
