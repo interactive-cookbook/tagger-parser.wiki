@@ -61,7 +61,9 @@ graph TD;
     original -- 'original_groupings_of_recipes.json' --> process;
     process -- dir structure with raw data --> j2t['recipe_json2tagger.py'];
     C[ ] -- 'ara2urls_mappings.json' --> j2t;
-    j2t -- tagger input files --> tagger[ ];
+    j2t -.-> |tagger input files| tagger[Tagger];
+
+    style tagger stroke-dasharray: 5 5;
 ```
 
 <details>
@@ -103,9 +105,23 @@ Example file: <!--[]-->
 <!---[Do you save the ids2urls mapping anywhere if the --ara True option is not used?]--->
 </details>
 
-## Overview: Tagger & Parser - Setup and Training
+## Overview: Tagger & Parser - Training
 Repository: tagger-parser <!--[link  ]-->
 
+```mermaid
+
+graph TD;
+    A[ ] -- train.conll03 --> trained[tagger];
+    B[ ] -- bert-large-eng.jsonnet --> trained;
+    C[ ] -- train.conllu --> parser;
+    D[ ] -- parser.jsonnet --> parser;
+    trained -.-> |prediction pipeline| parser;
+    parser -.-> |predicted action graphs| am[Alignment Model];
+    parser -.-> |predicted action graphs| cr[Crowdsourcing];
+
+    style am stroke-dasharray: 5 5;
+    style cr stroke-dasharray: 5 5;
+```
 
 <details><summary>Steps</summary>
 
@@ -135,9 +151,26 @@ Output: creates a folder (e.g. `trained-parser`) containing the trained model, t
 
 <h2>Overview: Tagging & Parsing
 </h2>
-Repository: tagger-parser  
+Repository: tagger-parser
 
-For our paper, we used the AllenNLP 0.8 versions of the tagger and parser (main branch on GitHub); we are currently using the AllenNLP 2.8 versions (dev branch). For both, there are trained models ready to use on the Coli servers.
+For our paper, we used the AllenNLP 0.8 versions of the tagger and parser (main branch on GitHub); we are currently using the AllenNLP 2.8 versions (`dev` branch). For both, there are trained models ready to use on the Coli servers.
+
+```mermaid
+
+graph TD;
+    A[ ] --> |input.json| tagger[Trained Tagger];
+    tagger --> |tagged_recipe.json| 2conll[json_to_conll.py];
+    2conll --> |tagged_recipe.conllu| parser[Trained Parser];
+    parser --> |parsed_recipe.json| conll[json_to_conll.py];
+    conll --> |parsed_recipe.conllu| red[reduce_graph.py];
+    red -.-> |action_graph.conllu| alignment[Alignment Model];
+    red -.-> |action_graph.conllu| crowd[Crowdsourcing];
+    red -.-> |fat_graph.conllu| B[ ];
+
+    style alignment stroke-dasharray: 5 5;
+    style crowd stroke-dasharray: 5 5;
+    style B stroke-dasharray: 5 5;
+```
 
 <details>
 <summary>Steps</summary>
@@ -210,12 +243,14 @@ Creates CoNLL-U file with simplified graph at default output path `data/dishname
 - `data-scripts/reduce_dir_to_action_graphs.py`: calls `data-scripts/reduce_graph.py` for all files in a directoy.
 </details>
 
-<details>
-<summary><h2>Overview: Alignment Predictions
-</h2></summary>  
+<h2>Overview: Alignment Predictions
+</h2> 
 
-Repository: alignment-models
+Repository: alignment-models  
 **! Under construction - no details for now, changes ahead !**
+
+<details>
+<summary>Steps</summary> 
 
 ### Train Alignment Model
 #### Input
@@ -246,6 +281,26 @@ Probably, one alignment file per dish called `predicted_alignments_<dishname>.ts
 
 Repository: crowdsourcing  
 For each action in a source recipe, use alignment model to predict top k (we've been using k=7) possible aligned actions in a target recipe. Create lists to display in crowdsourcing where the workers can choose between these k options and "None".
+
+```mermaid
+
+graph TD;
+    A[Alignment Model] -.-> |predcitions.tsv| 2crowd[conllu2crowd_topk.py];
+    B[Parser] -.-> |CoNLL-U recipe graphs| 2crowd;
+    2crowd --> |Lists| lingo[LingoTurk];
+    C[ ] --> |round3-instructions| lingo;
+    lingo --> |results.csv| post[postprocess_crowdsourcing.py];
+    post --> |results.tsv| stats[extract_annotations_and_stats.py];
+    stats -.-> |alignments.tsv| A;
+    stats -.-> |plots and statistics| plot[ ];
+    post --> |results.tsv| r2[generate_non_majority_questionnaire.py];
+    2crowd --> |Lists| r2;
+    r2 --> |List| lingo;
+
+    style A stroke-dasharray: 5 5;
+    style plot stroke-dasharray: 5 5;
+    style B stroke-dasharray: 5 5;
+```
 
 <details><summary>Steps</summary> 
 
