@@ -65,7 +65,7 @@ graph TD;
 ```
 
 <details>
-<summary>Details
+<summary>Steps
 </summary> 
 
 ### Input / Basis
@@ -82,13 +82,13 @@ Example: <!--[][image]-->
 
 ### Groupings
 Read in the structural information in the `recipe-pairwise-alignment` directory.   
-Run: ```python original_recipe_groupings.py ``` after adjusting `CORPUS_PATH` to `recipe-pairwise-alignment`.  
+Run: ```python original_recipe_groupings.py ``` after adjusting `CORPUS_PATH` to point to `recipe-pairwise-alignment`.  
 Output: json file `original_grouping_of_recipes.json` with one entry for each recipe in the recipe-pairwise-alignment corpus that specifies to which dish and which data split the recipe belongs.  
 Example: <!--[]-->  
 
 ### Extract Recipes
 Use structural information and raw corpus to create directory structure with train-dev-test splits and dishes.  
-Run: ```python process_raw_json_corpus.py --raw common_crawl_text_recipes.json --grouping original_grouping_of_recipes.json --out raw-structured```  
+Example prompt: ```python process_raw_json_corpus.py --raw common_crawl_text_recipes.json --grouping original_grouping_of_recipes.json --out raw-structured```  
 Output: Creates directory `raw-structed` with one sub-directory per data split. Each data split has one sub-directory per dish containing exactly one file. Each line in this file is a json object corresponding to one recipe and with the same information as in `common_crawl_text_recipes.json`.  
 Example file structure: <!--[]-->  
 Example dish file: <!--[]-->  
@@ -97,37 +97,50 @@ Example dish file: <!--[]-->
 
 ### Tagger Input
 Create files that can be used as tagger input. Either uses recipe IDs from ARA (file `ara2urls_mappings.json` needs to be in the same directory as the script) or assigns random new integer IDs in order to distinguish between recipes of the same dish.  
-Run: ```python recipe_json2tagger_input.py --source raw-structured --target tagger-input``` (optional: ```--ara True```)  
+Example prompt: ```python recipe_json2tagger_input.py --source raw-structured --target tagger-input``` (optional: ```--ara True```)  
 Output: Creates directory `tagger-input` with one file for each recipe (no sub-directories!). Each file has one 'sentence' json object per line.  
 Example file: <!--[]-->  
 <!---[Do you save the ids2urls mapping anywhere if the --ara True option is not used?]--->
 </details>
 
-<!---
 ## Overview: Tagger & Parser - Setup and Training
-Repository: tagger-parser [link  ]
-todo  
-### Environment Setup
-### Creating Training Data
-(should I leave out this step or should I mention the necessary scripts and programmes?)
-### Training Tagger
-Use 2.8 which is in the dev branch.
-(Pre-trained in proj directory on coli servers at
-- 0.8
-- 2.8)
-### Training Parser
-Use 2.8 which is in the dev branch
-(Pre-trained in proj directory on coli servers at
-- 0.8
-- 2.8)
---->
+Repository: tagger-parser <!--[link  ]-->
 
-<details>
-<summary><h2>Overview: Tagging & Parsing
-</h2></summary>
+
+<details><summary>Steps</summary>
+
+### Environment
+Setup environment from `requirements.txt` or use environment on the Coli servers at `proj/cookbook.shadow/conda/envs/allennlp2.8`.
+
+<!--### Creating Training Data
+(should I leave out this step or should I mention the necessary scripts and programmes?)-->
+### Training Tagger
+The recommended tagger (as well as additional trained taggers) trained with AllenNLP 2.8 can be found on the Coli servers at `/proj/cookbook.shadow/Models_2022.05/bert-large-tagger`.  
+To train a new tagger with AllenNLP 2.8, navigate to the `dev` branch of the repository.  
+Input: 
+- training data can be found at `data/English/Tagger/train.conll03` or on the Coli servers at `/proj/cookbook.shadow/Yamakata/Data/yamakata_train_240.conll03`.
+- configutation file; e.g. `tagger/bert-large-eng.jsonnet`.
+Example prompt: ```allennlp bert-large-eng.jsonnet -s trained-tagger``` after adapting the paths in the configuration file.  
+Output: creates a folder (e.g. `trained-tagger`) containing the trained model, training logs, etc.  
+
+### Training Parser
+The recommended parser trained with AllenNLP 2.8 can be found on the Coli servers at `/proj/cookbook.shadow/Models_2022.05/parser`.  
+To train a new parser with AllenNLP 2.8, navigate to the `dev` branch of the repository.  
+Input: 
+- training data can be found at `data/English/Parser/train.conllu` or on the Coli servers at `/proj/cookbook.shadow/Yamakata/Data/yamakata_train_240.conllu`.
+- configutation file `parser/parser.jsonnet`.
+Example prompt: ```allennlp parser.jsonnet -s trained-parser``` after adapting the paths in the configuration file.  
+Output: creates a folder (e.g. `trained-parser`) containing the trained model, training logs, etc. 
+</details>
+
+<h2>Overview: Tagging & Parsing
+</h2>
 Repository: tagger-parser  
 
 For our paper, we used the AllenNLP 0.8 versions of the tagger and parser (main branch on GitHub); we are currently using the AllenNLP 2.8 versions (dev branch). For both, there are trained models ready to use on the Coli servers.
+
+<details>
+<summary>Steps</summary>
 
 ### Models
 You can find trained models here:
@@ -157,7 +170,7 @@ Example: <!--[]-->
 ### Tagger Post-Processing
 Convert tagger output into CoNLL-U format.  
 <!--[No CoNLL-2003 format possible? Necessary?]-->
-Run: ```python data-scripts/json_to_conll.py -m tagger -p tagged_recipe.json``` (see data-scripts/README.md for additional arguments)
+Example prompt: ```python data-scripts/json_to_conll.py -m tagger -p tagged_recipe.json``` (see data-scripts/README.md for additional arguments)
 #### Output
 CoNLL-U file (e.g. `tagged_recipe.conllu`) for one recipe: tab-separated values, first column ID, second column TOKEN, fourth column predicted TAG, seventh column (HEAD) with default value `0`, eighth column (DEPREL) with default value `root`.   
 Example: <!--[]-->  
@@ -217,8 +230,8 @@ Run: ```python main.py Alignment-with-feature```
 **! Not implemented yet !**
 #### Input
 - Folder structure where the main directory is called `recipes-input-model` contains one sub-direcory for each dish and each dish directory contains
-	- a subdirectory `recipes` with action graphs in `.conllu` format
-	- a dummy alignment file `alignments.tsv` to provide recipe pairing information (won't elaborate further as this is currently changing).
+    - a subdirectory `recipes` with action graphs in `.conllu` format
+    - a dummy alignment file `alignments.tsv` to provide recipe pairing information (won't elaborate further as this is currently changing).
 - Trained alignment model (soon to be found on the coli servers).
 - Empty target directory `results1`. <!--[todo: automateicate]-->
 #### Prediction
@@ -228,21 +241,67 @@ Run: something like ```python main.py Alignment-with-feature -k 1```
 Probably, one alignment file per dish called `predicted_alignments_<dishname>.tsv` with all the predicted alignments between recipe pairs of that dish. <!--[probably should go into the input dir structure as prediction.tsv?]-->  
 </details>
 
-<details>
-<summary><h2>Overview: Crowdsourcing Alignments with top k Predictions
-</h2></summary>  
+<h2>Overview: Crowdsourcing Alignments with top k Predictions
+</h2> 
 
 Repository: crowdsourcing  
 For each action in a source recipe, use alignment model to predict top k (we've been using k=7) possible aligned actions in a target recipe. Create lists to display in crowdsourcing where the workers can choose between these k options and "None".
+
+<details><summary>Steps</summary> 
+
 ### Input
-- 
+A dir structure, e.g. ```crowdsourcing-input``` with one sub-directory per dish containing
+- one file ```predictions.tsv``` per dish with the top k alignment predictions.
+- a ```\recipes``` sub-directory with recipe graphs <!-- double-check whether Action graphs would work as well --> in individual CoNLL-U format files.  
+Example dir structure:  
+Example prediction file:  
 
+### Lists
+<!--Experiments are made up of slides (what the participant sees at any one time) and lists (a set of slides that are presented to the participants in one session of the experiment). -->
+Pair up recipes from longest to shortest (within dish) and create lists with formatted experiment slides. Actions in the target recipes are coloured and indexed. In the source recipes, actions are bolded and only the up to two experiment items per slide are coloured.
+Example prompt: ```python topk-alignments/conllu2crowd_topk.py crowdsourcing-input --target-indexed```
+Output: creates directory `Lists` with all the lists in tsv format. A lists has one slide per row and the following columns: recipe1, recipe2, question1, question2, options1, options2, indices1, indices2, q1_id, q2_id, documentid1, documentid2 document ID of recipe2, dish_name, slideid.  
+Example list:  
 
+### Publish
+Upload slides to LingoTurk and publish experiment.
+- Go to `https://multitude.coli.uni-saarland.de:8080/` and log in (log-in data on crowdsourcing Wiki).
+- Click `create experiment`. Click `CookBookPPZhai20201220`. 
+- Copy instructions (`instructions/round2-instructions`) and upload lists. Click `save in database`.
+- In `view existing experiments`, find the experiment and click `publish`.
+<!--Example view from LingoTurk?-->
+<!-- Ask Iris about round3-instructions-->
+Run experiment.  
+Results: Experiment results come in csv files with the following columns: filename, listnumber, assignmentid, hitid, workerid, origin, timestamp, partid, questionid, answer, recipe1, recipe2, question1, options1, question2, options2, indices1, indices2, q1, q2, documentid1, documentid2, dishname, id.
 
-### Create Experiment
+### Evaluation / Post-processing
 
-### Publish Experiment
+#### Fix output if necessary
+Column names might be swapped. Use `Post_Processing_maynotwork.ipynb` to fix the data.
+
+#### Extract the relevant fields from the crowdsourcing results
+Input: Prolific result files.
+Example prompt: ```python postprocess_crowdsourcing.py results.csv```
+Output: for each input csv file in input, creates a corresponding tsv file with the following columns: worker ID, question ID, question token ID, question doc ID, answer token ID, answer doc ID, numanswers.
+
+#### Get statistics
+Input: post-processed crowdsourcing results
+Example prompt: ```python extract_annotations_and_stats.py results.tsv```
+Output: printed to command line and displayed in plots.  
+(Additional statistics might be computed with `Post_Processing_maynotwork.ipynb` and `action_distributions.py`.)
+
+#### Get alignment model training data
+Haven't found a script for this but the class AnswerExtractor implements a method `data_to_majority(dataset)` that may be utilized.
+
+### Follow-Up Questionnaires
+If there's too many questions without a majority vote, a follow-up round of experiments needs to be conducted.
+Input: lists and post-processed result files.
+Example prompt: ```python generate_non_majority_questionnaire.py results.tsv``` after adapting `QUESTIONNAIRE_LOCATION` in the script to point to the lists used for the experiment.
+Output: a list file `missing_majority_questionnaire.tsv` suitable as experiment input.
 </details>
+
+
+
 
 <!--- ## Overview [Raw text recipes to tagger input]
 (not implemented yet)--->
