@@ -46,26 +46,27 @@ pairs of recipes; each recipe has a list of raw text instruction sentences
 Source: download corpus as per these[] instructions; data is located at ```multimodal-aligned-recipe-corpus\recipe-pairwise-alignment```
 Example file: [] --->
 
-<details>
-<summary><h2>Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
-</h2></summary>  
+<h2>Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
+</h2> 
 
 Repository: processing_microsoft_corpus <!--[]-->
 
 
-<!---
+
 ```mermaid
 
 graph TD;
-    A[ ] -- 'common_crawl_text_recipes.json' -- process['process_raw_json_corpus.py'];
-    B[ ] -- 'recipe_pairwise_alignment' -- original['original_recipe_groupings.py'];
-    original -- 'original_groupings_of_recipes.json' -- process;
-    process -- dir structure with raw data -- j2t['recipe_json2tagger.py'];
-    C[ ] -- 'ara2urls_mappings.json' -- j2t;
-    j2t -- tagger input files -- tagger[ ];
+    A[ ] -- 'common_crawl_text_recipes.json' --> process['process_raw_json_corpus.py'];
+    B[ ] -- 'recipe_pairwise_alignment' --> original['original_recipe_groupings.py'];
+    original -- 'original_groupings_of_recipes.json' --> process;
+    process -- dir structure with raw data --> j2t['recipe_json2tagger.py'];
+    C[ ] -- 'ara2urls_mappings.json' --> j2t;
+    j2t -- tagger input files --> tagger[ ];
 ```
---->
 
+<details>
+<summary>Details
+</summary> 
 
 ### Input / Basis
 #### common_crawl_text_recipes.json 
