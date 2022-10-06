@@ -49,8 +49,7 @@ Example file: [] --->
 <h2>Overview: Tagger input from Microsoft corpus (Lin'20) <!--under the assumption that common_crawl_text_recipes.json IS publicly available-->
 </h2> 
 
-Repository: processing_microsoft_corpus <!--[]-->
-
+Repository: [processing_microsoft_corpus](https://github.com/interactive-cookbook/processing_microsoft_corpus)
 
 
 ```mermaid
@@ -106,7 +105,7 @@ Example file: <!--[]-->
 </details>
 
 ## Overview: Tagger & Parser - Training
-Repository: tagger-parser <!--[link  ]-->
+Repository: [tagger-parser](https://github.com/interactive-cookbook/tagger-parser)
 
 ```mermaid
 
@@ -151,7 +150,8 @@ Output: creates a folder (e.g. `trained-parser`) containing the trained model, t
 
 <h2>Overview: Tagging & Parsing
 </h2>
-Repository: tagger-parser
+
+Repository: [tagger-parser](https://github.com/interactive-cookbook/tagger-parser) 
 
 For our paper, we used the AllenNLP 0.8 versions of the tagger and parser (main branch on GitHub); we are currently using the AllenNLP 2.8 versions (`dev` branch). For both, there are trained models ready to use on the Coli servers.
 
@@ -246,7 +246,7 @@ Creates CoNLL-U file with simplified graph at default output path `data/dishname
 <h2>Overview: Alignment Predictions
 </h2> 
 
-Repository: alignment-models  
+Repository: [alignment-models](https://github.com/interactive-cookbook/alignment-models)    
 **! Under construction - no details for now, changes ahead !**
 
 <details>
@@ -279,7 +279,7 @@ Probably, one alignment file per dish called `predicted_alignments_<dishname>.ts
 <h2>Overview: Crowdsourcing Alignments with top k Predictions
 </h2> 
 
-Repository: crowdsourcing  
+Repository: [crowdsourcing](https://github.com/interactive-cookbook/crowdsourcing)  
 For each action in a source recipe, use alignment model to predict top k (we've been using k=7) possible aligned actions in a target recipe. Create lists to display in crowdsourcing where the workers can choose between these k options and "None".
 
 ```mermaid
