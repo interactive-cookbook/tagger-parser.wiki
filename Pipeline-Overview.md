@@ -178,9 +178,9 @@ graph TD;
 ### Models
 You can find trained models here:
 - AllenNLP 0.8 tagger (the one we used for the paper): `/proj/cookbook.shadow/Models/yamakata_eng_elmo_300_0`
-- AllenNLP 2.8 tagger (most recent): `/proj/cookbook.shadow/Models_2022.05/bert-large-tagger`
+- AllenNLP 2.8 tagger (most recent): `/proj/cookbook.shadow/Models_2022.05/bert-large-tagger/model.tar.gz`
 - AllenNLP 0.8 parser (the one we used for the paper): `/proj/cookbook.shadow/Models/yamakata_deps_300_0.tar.gz`
-- AllenNLP 2.8 parser (most recent): `/proj/cookbook.shadow/Models_2022.05/parser`
+- AllenNLP 2.8 parser (most recent): `/proj/cookbook.shadow/Models_2022.05/parser/model.tar.gz`
 
 ### Tagger
 #### Input
